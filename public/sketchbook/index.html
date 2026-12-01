@@ -492,8 +492,12 @@ function stepCurl(dt){
 let raf=null,last=0;
 function tick(now){
   raf=null;
-  const elapsed=(now-last)/1000||0.016;
-  const dt=Math.min(0.032,elapsed);last=now;
+  /* Only rAF timestamps are compared with each other. kick() used to seed
+     `last` from performance.now(), but in an iframe that was offscreen the
+     first rAF timestamp can be seconds older than that, which made dt
+     negative and spun the opening leaf through thousands of turns. */
+  const elapsed=last<0?0.016:(now-last)/1000;
+  const dt=elapsed>0?Math.min(0.032,elapsed):0.016;last=now;
   let live=false;
   const cur=turn;
   if(cur){
@@ -531,7 +535,7 @@ function tick(now){
   /* kick() may already have queued the next frame from a done-callback */
   if((spring||viewActive||live)&&raf===null) raf=requestAnimationFrame(tick);
 }
-function kick(){ if(raf===null){last=performance.now();raf=requestAnimationFrame(tick);} }
+function kick(){ if(raf===null){last=-1;raf=requestAnimationFrame(tick);} }
 
 /* ------------------------------------------------ tilt of the book */
 const TILT_X=2, TILT_Y=3;      /* degrees — deliberately restrained   */
@@ -689,6 +693,30 @@ function riffleStep(){
     endIntro();paint();
   },riffleAt?riffleEase:riffleEaseIn);
 }
+/* The first frame that shows the leaf has to rasterize all 36 of its
+   faces. Doing that when the riffle starts froze the opening leaf for
+   about a second, then it jumped in half-turned. Draw it once, out of
+   sight, while nothing is moving, so the riffle starts from warm layers.
+   It runs again just before the riffle: an offscreen iframe may not
+   have rasterized the first pass. */
+let curlWarm=null;
+function warmCurl(){
+  if(curlWarm)return curlWarm;
+  return curlWarm=new Promise(resolve=>{
+    if(turn||M<2){resolve();return;}
+    dressCurl('next',idx,(idx+1)%M);
+    sb3d.style.setProperty('--tt','60deg');
+    sb3d.style.setProperty('--td',(2*BETA/N*180/Math.PI).toFixed(3)+'deg');
+    curlEl.style.opacity='0.001';
+    curlEl.style.visibility='';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      curlEl.style.opacity='';
+      if(!turn){curlEl.style.visibility='hidden';sb3d.style.setProperty('--tt','0deg');}
+      curlWarm=null;
+      resolve();
+    }));
+  });
+}
 async function startIntro(){
   if(introPlayed||manualTurned||!document.body.dataset.ready)return;
   introPlayed=true;
@@ -699,6 +727,7 @@ async function startIntro(){
   try{
     // Both faces of every leaf must be decoded before the first one lifts.
     await Promise.all(Array.from({length:steps+1},(_,i)=>prepareSpread(idx+i)));
+    await warmCurl();
   }catch{
     if(request===introRequest){introPending=false;introPlayed=false;}
     return;
@@ -737,6 +766,7 @@ addEventListener('message',event=>{
   await prepareSpread(idx);
   // Start loading the opening leaves early; startIntro awaits their decode.
   Promise.all(Array.from({length:Math.min(6,M-1)},(_,i)=>prepareSpread(idx+i+1))).catch(()=>{});
+  await warmCurl();
   if(document.fonts&&document.fonts.ready)await document.fonts.ready.catch(()=>{});
   document.body.dataset.ready='1';
   const reportHeight=()=>parent.postMessage({type:'sketchbook-resize',height:document.documentElement.offsetHeight},location.origin);

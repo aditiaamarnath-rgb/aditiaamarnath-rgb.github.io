@@ -1,0 +1,158 @@
+{
+  "directions": {
+    "protectedPixelsUnchanged": true,
+    "alphaUnchanged": true,
+    "fits": [
+      {
+        "cell": 0,
+        "scale": 1.016,
+        "dx": -0.5,
+        "dy": 1,
+        "clothingTop": 237,
+        "changedPixels": 4871
+      },
+      {
+        "cell": 1,
+        "scale": 1.02,
+        "dx": -0.25,
+        "dy": 0.75,
+        "clothingTop": 238,
+        "changedPixels": 4926
+      },
+      {
+        "cell": 2,
+        "scale": 1.021,
+        "dx": -0.75,
+        "dy": 1,
+        "clothingTop": 239,
+        "changedPixels": 4923
+      },
+      {
+        "cell": 3,
+        "scale": 1.009,
+        "dx": 0.25,
+        "dy": 2,
+        "clothingTop": 236,
+        "changedPixels": 5233
+      },
+      {
+        "cell": 4,
+        "scale": 1.02,
+        "dx": 0,
+        "dy": 1.75,
+        "clothingTop": 239,
+        "changedPixels": 4892
+      },
+      {
+        "cell": 5,
+        "scale": 1.016,
+        "dx": 0,
+        "dy": 1.75,
+        "clothingTop": 236,
+        "changedPixels": 5148
+      },
+      {
+        "cell": 6,
+        "scale": 1.023,
+        "dx": 1.5,
+        "dy": 0.5,
+        "clothingTop": 236,
+        "changedPixels": 5082
+      },
+      {
+        "cell": 7,
+        "scale": 1.02,
+        "dx": -0.25,
+        "dy": 0.5,
+        "clothingTop": 238,
+        "changedPixels": 5157
+      },
+      {
+        "cell": 8,
+        "scale": 1.006,
+        "dx": 0,
+        "dy": 1,
+        "clothingTop": 236,
+        "changedPixels": 5338
+      }
+    ]
+  },
+  "reactions": {
+    "protectedPixelsUnchanged": true,
+    "alphaUnchanged": true,
+    "fits": [
+      {
+        "cell": 0,
+        "scale": 0.994,
+        "dx": -3.75,
+        "dy": -2.75,
+        "clothingTop": 241,
+        "changedPixels": 5327
+      },
+      {
+        "cell": 1,
+        "scale": 0.995,
+        "dx": -3.5,
+        "dy": -3.25,
+        "clothingTop": 242,
+        "changedPixels": 5223
+      },
+      {
+        "cell": 2,
+        "scale": 1.002,
+        "dx": -4,
+        "dy": -2.75,
+        "clothingTop": 242,
+        "changedPixels": 5248
+      },
+      {
+        "cell": 3,
+        "scale": 0.98,
+        "dx": -3,
+        "dy": -25.5,
+        "clothingTop": 243,
+        "changedPixels": 5008
+      },
+      {
+        "cell": 4,
+        "scale": 0.975,
+        "dx": -3,
+        "dy": -25.25,
+        "clothingTop": 242,
+        "changedPixels": 4961
+      },
+      {
+        "cell": 5,
+        "scale": 0.97,
+        "dx": -2.75,
+        "dy": -24.75,
+        "clothingTop": 242,
+        "changedPixels": 5104
+      },
+      {
+        "cell": 6,
+        "scale": 0.984,
+        "dx": -3,
+        "dy": -50.25,
+        "clothingTop": 242,
+        "changedPixels": 4780
+      },
+      {
+        "cell": 7,
+        "scale": 0.992,
+        "dx": -2.25,
+        "dy": -50.5,
+        "clothingTop": 243,
+        "changedPixels": 4844
+      },
+      {
+        "cell": 8,
+        "scale": 0.996,
+        "dx": -3.5,
+        "dy": -52.75,
+        "clothingTop": 244,
+        "changedPixels": 4728
+      }
+    ]
+  }
+}
