@@ -4,7 +4,7 @@ The frontend remains on GitHub Pages. This Cloudflare Worker sends email via Res
 
 ## Activate
 
-1. Create a Resend API key and verify a sending domain in Resend. In `wrangler.toml`, set `CONTACT_FROM` to a sender on that domain, such as `Portfolio <hello@yourdomain.com>`. Keep `CONTACT_TO` as `aditi.amarnath@gmail.com`.
+1. Create a Resend API key. In `wrangler.toml`, keep `CONTACT_TO` as `aditia.amarnath@gmail.com`. For initial testing, the default `CONTACT_FROM` of `Portfolio <onboarding@resend.dev>` can only send to the email associated with your Resend account, so that account must use the same recipient address. For production, verify a sending domain in Resend and set `CONTACT_FROM` to a sender on that domain, such as `Portfolio <hello@yourdomain.com>`.
 2. Set `ALLOWED_ORIGINS` to the actual frontend origin(s), comma-separated, without trailing slashes or paths. The supplied GitHub Pages origin is `https://aditiaamarnath-rgb.github.io`. Add your custom origin if applicable.
 3. Authenticate with Cloudflare and store the key as a Worker secret (enter it only at the CLI prompt):
 
