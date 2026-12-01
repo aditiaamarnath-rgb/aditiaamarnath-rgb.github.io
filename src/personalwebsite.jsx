@@ -921,8 +921,8 @@ function ContactSection() {
     const terminalContacts = [
         {
             command: "contact.email",
-            value: "aditi.amarnath@gmail.com",
-            href: "mailto:aditi.amarnath@gmail.com",
+            value: "aditia.amarnath@gmail.com",
+            href: "mailto:aditia.amarnath@gmail.com",
         },
         {
             command: "contact.linkedin",

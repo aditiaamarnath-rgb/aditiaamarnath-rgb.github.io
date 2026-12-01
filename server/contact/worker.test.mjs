@@ -6,7 +6,7 @@ const origin = 'https://aditiaamarnath-rgb.github.io';
 const env = {
   ALLOWED_ORIGINS: origin,
   CONTACT_FROM: 'Portfolio <hello@example.com>',
-  CONTACT_TO: 'aditi.amarnath@gmail.com',
+  CONTACT_TO: 'aditia.amarnath@gmail.com',
   RESEND_API_KEY: 'test-only-not-a-real-key',
   CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) },
 };
@@ -27,7 +27,7 @@ test('sends to the fixed recipient and sets visitor reply-to; only acknowledges 
   });
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true });
-  assert.deepEqual(payload.to, ['aditi.amarnath@gmail.com']);
+  assert.deepEqual(payload.to, ['aditia.amarnath@gmail.com']);
   assert.equal(payload.reply_to, 'reader@example.com');
   assert.equal(payload.html, undefined);
   assert.match(payload.text, /Hello <script>test<\/script>/);
