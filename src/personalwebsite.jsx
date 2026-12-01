@@ -250,7 +250,7 @@ function HeroStickers({ placement = "hero" }) {
             id: "polish",
             src: nailPolishSticker,
             alt: "Hand-drawn purple nail polish bottle sticker",
-            label: "I have been getting into doing my nails. I do my friends' nails and also create press-ons.",
+            label: "I have been getting into doing my nails. I do my friends' and also create press-ons.",
             x: 7.4,
             y: 75,
             mobileX: 62,
