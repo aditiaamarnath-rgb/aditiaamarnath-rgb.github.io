@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './StarTrail.css';
 
 /*
- * Green doodle stars scattered across the home hero, everywhere except the main text,
+ * Doodle stars scattered across the home hero, everywhere except the main text,
  * nav, button and avatar. Sizes, spots, shapes and tilts are all random (mostly small
  * stars, a few big ones; loose clusters and empty patches rather than an even grid),
  * and the arrangement is new on every page load. The interactive bits from the original
@@ -30,7 +30,7 @@ const SEED = (Math.random() * 2 ** 32) >>> 0;
 const ENTRANCE = 1100;
 const SETTLE = 500;
 
-const INK = '#e7edc6';
+const INK = '#fffef4'; // near-white so stars read on every colour of the wash
 const TINT = 0.38;            // faint wash under the strokes so small stars still read as stars
 // Sketched fill: diagonal pencil strokes, no outline. Sizes are in screen px.
 const HATCH_GAP = [1.2, 2.2, 0.075]; // stroke spacing in px: [min, max, fraction of star size]
