@@ -13,7 +13,6 @@ const LOGOS = {"React": {"d": "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236
 // Tech without a logo yet render as rounded text stickers.
 const WORDS = {"Microsoft Fabric": {"word": "Fabric", "bg": "#117865"}, "OneLake": {"word": "OneLake", "bg": "#0F6CBD"}, "GroqCloud": {"word": "groq", "bg": "#F55036"}, "TypeScript": {"word": "TS", "bg": "#3178C6"}, "Manifest V3": {"word": "Manifest V3", "bg": "#4285F4"}, "Claude": {"word": "Claude", "bg": "#D97757"}, "Playwright": {"word": "Playwright", "bg": "#2EAD33"}, "MediaPipe": {"word": "MediaPipe", "bg": "#0097A7"}, "Tesseract.js": {"word": "Tesseract.js", "bg": "#5a4e8c"}};
 const STICKER_ROT = [-4, 3, -2, 5, -3];
-const CLIP_PATH = "M7 20 V48 a5 5 0 0 0 10 0 V9 a7 7 0 0 0 -14 0 V50 a3.5 3.5 0 0 0 7 0 V20";
 
 const DESKTOP = { W: 512, OW: 846, spread: 205, lift: 34, fanTilt: 8.5 };
 
@@ -24,16 +23,6 @@ const tabPath = (tw, th, fw) => {
     const f = (n) => n.toFixed(1);
     return "path('M0 " + f(th) + " L" + f(sl) + " " + f(r) + " Q" + f(sl) + " 0 " + f(sl + r) + " 0 L" + f(tw - sl - r) + " 0 Q" + f(tw - sl) + " 0 " + f(tw - sl) + " " + f(r) + " L" + f(tw) + " " + f(th) + " Z')";
 };
-
-function PaperClip({ width, height, style }) {
-    return (
-        <svg className="pff-paperclip" width={width} height={height} viewBox="0 0 22 60" aria-hidden="true" style={style}>
-            <path d={CLIP_PATH} transform="translate(1 1.2)" style={{ stroke: "rgba(54,47,34,.22)", strokeWidth: 2.4 }} />
-            <path d={CLIP_PATH} style={{ stroke: "#9ea4aa", strokeWidth: 2.2 }} />
-            <path d={CLIP_PATH} style={{ stroke: "#eef1f3", strokeWidth: 0.7, opacity: 0.9 }} />
-        </svg>
-    );
-}
 
 function CaptionArrow() {
     return (
@@ -236,7 +225,6 @@ export default function ProjectFolderFan({ projects }) {
                     const tabW = (w * p.tabW) / 100;
                     // Reference auto-fit, then ~20% smaller.
                     const labelFont = Math.max(7, Math.round(0.8 * Math.min(17, w * 0.031, (tabW * 0.84 - 12) / (p.tab.length * 0.68))));
-                    const hasClip = !isOpen && (i === 0 || i === 2);
                     const tags = p.tags ?? [];
                     return (
                         <article
@@ -288,13 +276,6 @@ export default function ProjectFolderFan({ projects }) {
                                     </span>
                                     <span className="pff-sheet-lined" style={{ top: tabH + Math.round(w * 0.016) }} />
                                     <span className="pff-sheet-plain" style={{ top: tabH + Math.round(w * 0.03) }} />
-                                    {hasClip && (
-                                        <PaperClip
-                                            width={Math.round(w * 0.045)}
-                                            height={Math.round(w * 0.12)}
-                                            style={{ left: `${i === 0 ? 70 : 16}%`, top: tabH - Math.round(w * 0.01), transform: "rotate(-8deg)", zIndex: 1 }}
-                                        />
-                                    )}
                                     <span className="cardstock front-panel pff-front" style={{ top: frontTop, backgroundColor: p.front }} />
                                 </span>
                                 <span className="pff-face" style={{ top: frontTop + 22, opacity: isOpen ? 0 : 1 }}>
@@ -317,7 +298,6 @@ export default function ProjectFolderFan({ projects }) {
                                     </div>
                                     <div className="paper-in pff-paper" role="dialog" aria-label={p.title} style={{ top: paperTop }}>
                                         <div className="pff-paper-sheet" style={{ transform: `rotate(${p.tilt}deg)`, borderTopColor: p.accent }} />
-                                        <PaperClip width={26} height={70} style={{ left: 34, top: -30, transform: "rotate(-6deg)", zIndex: 2 }} />
                                         <div className="pff-paper-grid">
                                             <div className="pff-paper-copy">
                                                 <span className="pff-paper-badge">{p.badge}</span>
