@@ -43,13 +43,12 @@ body {
   position: relative;
   isolation: isolate;
   min-height: max(720px, 100svh);
-  /* Warm grey under the blurred flowers (see .hero-backdrop). */
-  background-color: #c2c2b1; /* lands on ~#c0c0b4 with the grain */
+  background-color: #d9d6bd; /* warm cream under the colour wash (see .hero-wash) */
   color: #26241f;
 }
-/* Home background, after design/inspo/home-background-inspo.png: two big
-   five-petal flowers in pale cream, blurred until they glow, on warm grey,
-   with fine film grain over everything. Pure CSS, behind the hero content. */
+/* Backdrop layer: blurred colour with fine film grain over it. Pure CSS, behind the
+   content. The home page fills it with .hero-wash; the sketchbook section still
+   uses the .hero-bloom flowers. */
 .hero-backdrop {
   position: absolute;
   inset: 0;
@@ -88,6 +87,24 @@ body {
   mix-blend-mode: overlay;
   opacity: 1;
 }
+/* Home page colour wash in the site palette (rose, cream, petrol, olive; see the About
+   cards and project folders). A few large ellipses with a soft bell-curve fade, blurred
+   so they melt together. Oversized so the blur never fades out at the edges. */
+.hero-wash {
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(ellipse 30% 34% at 38% 20%, rgb(236 196 195 / 0.95) 0%, rgb(236 196 195 / 0.8) 25%, rgb(236 196 195 / 0.46) 50%, rgb(236 196 195 / 0.14) 75%, rgb(236 196 195 / 0) 100%),
+    radial-gradient(ellipse 36% 38% at 76% 30%, rgb(233 228 198 / 0.95) 0%, rgb(233 228 198 / 0.8) 25%, rgb(233 228 198 / 0.46) 50%, rgb(233 228 198 / 0.14) 75%, rgb(233 228 198 / 0) 100%),
+    radial-gradient(ellipse 34% 42% at 16% 62%, rgb(179 203 214 / 0.95) 0%, rgb(179 203 214 / 0.8) 25%, rgb(179 203 214 / 0.46) 50%, rgb(179 203 214 / 0.14) 75%, rgb(179 203 214 / 0) 100%),
+    radial-gradient(ellipse 36% 36% at 50% 88%, rgb(180 186 146 / 0.95) 0%, rgb(180 186 146 / 0.8) 25%, rgb(180 186 146 / 0.46) 50%, rgb(180 186 146 / 0.14) 75%, rgb(180 186 146 / 0) 100%),
+    radial-gradient(ellipse 32% 40% at 92% 80%, rgb(230 195 200 / 0.95) 0%, rgb(230 195 200 / 0.8) 25%, rgb(230 195 200 / 0.46) 50%, rgb(230 195 200 / 0.14) 75%, rgb(230 195 200 / 0) 100%),
+    radial-gradient(ellipse 36% 36% at 12% 10%, rgb(185 191 152 / 0.95) 0%, rgb(185 191 152 / 0.8) 25%, rgb(185 191 152 / 0.46) 50%, rgb(185 191 152 / 0.14) 75%, rgb(185 191 152 / 0) 100%),
+    radial-gradient(ellipse 30% 34% at 94% 8%, rgb(183 202 209 / 0.95) 0%, rgb(183 202 209 / 0.8) 25%, rgb(183 202 209 / 0.46) 50%, rgb(183 202 209 / 0.14) 75%, rgb(183 202 209 / 0) 100%),
+    #d9d6bd;
+  filter: blur(max(3vw, 24px));
+}
+.letter-hero .hero-backdrop::after { opacity: 0.4; }
 .letter-nav {
   position: relative;
   z-index: 3;
