@@ -705,6 +705,14 @@ function AboutSection() {
                                 <p style={{ fontFamily: "var(--font-ui)", fontSize: 14, opacity: 0.78, margin: 0 }}>University of Wisconsin-Madison</p>
                             </div>
                             <div className="about-paper-section">
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, marginBottom: 10 }}>
+                                    <span style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.12em", opacity: 0.52 }}>2021 - 2025</span>
+                                    <span style={{ fontFamily: "var(--font-hand)", fontSize: 16, opacity: 0.78 }}>IPSD Scholar</span>
+                                </div>
+                                <p style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, margin: "0 0 4px" }}>Neuqua Valley High School</p>
+                                <p style={{ fontFamily: "var(--font-ui)", fontSize: 14, opacity: 0.78, margin: 0 }}>Youth and Government, Mu Alpha Theta, Tri-M, Girls Tennis</p>
+                            </div>
+                            <div className="about-paper-section">
                                 <p style={{ fontFamily: "var(--font-hand)", fontSize: 21, margin: "0 0 8px" }}>Key Coursework:</p>
                                 <ul style={{ fontFamily: "var(--font-ui)", fontSize: 13, fontWeight: 500, lineHeight: 1.8, opacity: 0.92, paddingLeft: 18, margin: 0 }}>
                                     <li>Algorithms & Software Development</li>
