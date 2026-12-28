@@ -740,6 +740,10 @@ function AboutSection() {
                                         <p style={{ fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 700, margin: "3px 0 0" }}>AI Safety Fellow, WAISI</p>
                                     </div>
                                     <div>
+                                        <span style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", opacity: 0.52 }}>September 2026 - Now</span>
+                                        <p style={{ fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 700, margin: "3px 0 0" }}>ADZ (Aa Dekhen Zara)</p>
+                                    </div>
+                                    <div>
                                         <span style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", opacity: 0.52 }}>September 2025 - Now</span>
                                         <p style={{ fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 700, margin: "3px 0 0" }}>Education Chair, Code To Connect</p>
                                     </div>
