@@ -673,6 +673,9 @@ function AboutStack({ children, tilt, yOffset = 0, zIndex = 1 }) {
             />
             {note.title === "Hobbies" && STICKERS_ON_HOBBIES_NOTE && (
                 <div className="about-note-stickers">
+                    <p className="hobbies-fun-fact">
+                        <span className="hobbies-fun-fact-lead">fun fact:</span> I drew all the stickers!
+                    </p>
                     <HeroStickers placement="postit" />
                 </div>
             )}
