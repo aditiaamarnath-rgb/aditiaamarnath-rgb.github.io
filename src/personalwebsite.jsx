@@ -168,7 +168,7 @@ function HeroSection() {
 const STICKERS_ON_HOBBIES_NOTE = true;
 
 // Sticker layout on the Hobbies post-it: centres and widths are % of the note.
-// Stickers left out of this map (bike, paper-star, button) aren't shown on the note;
+// Stickers left out of this map (bike, button) aren't shown on the note;
 // their art and data are kept, so add a line here to bring one back.
 const POSTIT_STICKER_LAYOUT = {
     // Matches design/inspo/hobbies-stickers-inspo.png.
@@ -179,6 +179,7 @@ const POSTIT_STICKER_LAYOUT = {
     ramen: { x: 48, y: 67, width: "25%", rotate: "0deg" },
     boba: { x: 16, y: 78, width: "15%", rotate: "-7deg" },
     smiski: { x: 77, y: 81.5, width: "16%", rotate: "6deg" },
+    "paper-star": { x: 45, y: 89, width: "10%", rotate: "6deg" },
 };
 
 function HeroStickers({ placement = "hero" }) {
@@ -272,6 +273,7 @@ function HeroStickers({ placement = "hero" }) {
             id: "paper-star",
             src: paperStarSticker,
             alt: "Hand-drawn blue folded paper star sticker",
+            label: "fun fact: I drew all the stickers!",
             x: 44.6,
             y: 25,
             mobileX: 91,
