@@ -11,14 +11,115 @@
   .star-trail { display: none; }
 }
 
+/* Contour map (gradientMap.js): first child, so above the wash and below the stars. */
+.star-trail .star-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.star-trail .star-map.is-drawn { opacity: 1; }
 
+/* Dropped star (StarTrail.jsx): dotted trail, a dot per step, the rolling star and its label,
+   in soft greys on translucent white, to sit with the map lines and caption while still
+   reading clearly on the pale wash. Above the stars; drawn through refs, never clickable. */
+.star-trail .star-drop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(38, 36, 31, .18));
+}
+.star-drop-trail {
+  fill: none;
+  stroke: #9f9b91;
+  stroke-width: 2.2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+.star-drop-steps circle {
+  fill: #fffef4;
+  fill-opacity: .9;
+  stroke: none;
+}
+.star-drop-ball {
+  fill: #fffef4; /* solid white, more opaque than the sketched stars */
+  fill-opacity: .9;
+  stroke: none;
+}
+.star-trail .star-drop-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 11px 5px;
+  border: 1px solid rgba(255, 254, 244, .8);
+  border-radius: 12px;
+  background: rgba(255, 254, 244, .5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #6f6b62;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.05;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.star-trail .star-drop-label[hidden] { display: none; }
 
-/* Three layers so entrance (.star-in), idle (svg) and repel (.star translate) never fight. */
+/* "drop a star anywhere" button, bottom left of the hero, in the same translucent white
+   as the map lines. The wrapper ignores clicks; only the button takes them. */
+.drop-star {
+  position: absolute;
+  left: 56px;
+  bottom: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.drop-star-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 20px 0 16px;
+  border: 1px solid rgba(255, 254, 244, .75);
+  border-radius: 999px;
+  background: rgba(255, 254, 244, .2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(38, 36, 31, .1), inset 0 1px 0 rgba(255, 255, 255, .35);
+  color: #fffef4;
+  font-family: var(--font-body);
+  font-size: 15px;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(38, 36, 31, .32), 0 0 6px rgba(38, 36, 31, .28);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.drop-star-icon {
+  fill: #fffef4;
+  filter: drop-shadow(0 1px 1px rgba(38, 36, 31, .25));
+  transition: transform 300ms cubic-bezier(.2, 1.6, .4, 1);
+}
+.drop-star-button:hover { background: rgba(255, 254, 244, .34); border-color: #fffef4; }
+.drop-star-button:hover .drop-star-icon { transform: rotate(72deg) scale(1.15); }
+.drop-star-button:active .drop-star-icon { transform: rotate(144deg) scale(.9); }
+.drop-star-button:focus-visible { outline: 2px solid #fffef4; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .drop-star { display: none; }
+}
+
+/* Three layers so entrance (.star-in), idle (svg) and repel (.star translate, eased in JS
+   together with the map) never fight. */
 .star-trail .star {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  transition: translate 480ms cubic-bezier(.2, 1.35, .4, 1);
 }
 .star-trail .star-in {
   display: block;
@@ -45,8 +146,10 @@
 @keyframes cometPop{0%{opacity:0;transform:scale(.1) rotate(calc(var(--r) - 90deg));filter:brightness(1.6)}45%{opacity:1;transform:scale(1.45) rotate(calc(var(--r) + 10deg))}100%{opacity:1;transform:scale(1) rotate(var(--r));filter:none}}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.16) rotate(14deg)}}
 
-/* Reduced motion: no entrance, twinkle or repel; everything simply shows. */
+/* Reduced motion: no entrance, twinkle, repel or map fade; everything simply shows. */
 @media (prefers-reduced-motion: reduce) {
+  .star-trail .star-map { transition: none !important; }
+  .drop-star-icon { transition: none !important; }
   .star-trail .star,
   .star-trail .star-in,
   .star-trail .star svg {

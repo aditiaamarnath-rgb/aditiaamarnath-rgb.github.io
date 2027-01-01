@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home page with gradient descent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Caveat:wght@500;700&family=Press+Start+2P&display=swap">
+<style>
+@font-face{font-family:Sentient;src:url(/_blob/ebb5d1e223caf94a45410e0be9e50d29) format("woff2")}
+body{margin:0}
+a{color:#34352d}a:hover{color:#000}
+.home{background:#d9d6bd url(/_blob/015345f73945d4a43fb080774d4ce1d0) 0 0/1440px 900px no-repeat}
+.pill{border:1px solid #6b675c;border-radius:999px;background:transparent;color:#34352d;font:15px/1.25 Sentient,Georgia,serif;cursor:pointer}
+.pill:hover{background:#ffffff66}
+</style>
+</helmet>
+<div class="home" onPointerMove="{{ move }}" onPointerLeave="{{ leave }}" onClick="{{ drop }}" style="position: relative; width: 1440px; height: 900px; overflow: hidden; color: #26241f; font-family: Sentient, Georgia, serif; cursor: crosshair">
+
+<svg width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Contour map covering the page. Every star makes a dip, and bigger stars make steeper dips." style="position: absolute; left: 0; top: 0">
+<g fill="none" stroke-linecap="round"><sc-for list="{{ rings }}" as="r" hint-placeholder-count="16"><path d="{{ r.d }}" stroke="{{ r.c }}" stroke-width="{{ r.w }}" stroke-opacity="{{ r.o }}"></path></sc-for></g>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 690px; top: 170px; width: 560px; height: 500px; background: radial-gradient(closest-side, rgba(229,223,200,.6) 55%, rgba(229,223,200,0)); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: -40px; top: 716px; width: 580px; height: 184px; background: radial-gradient(closest-side, rgba(208,212,190,.7) 55%, rgba(208,212,190,0)); pointer-events: none"></div>
+
+<svg width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none">
+<defs><pattern id="hatchS" width="1.9" height="1.9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.06" height="1.9" fill="#fffef4"></rect></pattern><pattern id="hatchM" width="1.45" height="1.45" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.81" height="1.45" fill="#fffef4"></rect></pattern><pattern id="hatchL" width="1.05" height="1.05" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.59" height="1.05" fill="#fffef4"></rect></pattern></defs>
+<sc-for list="{{ stars }}" as="s" hint-placeholder-count="26"><path d="{{ s.d }}" transform="{{ s.t }}" fill="#fffef4" fill-opacity="0.38"></path><path d="{{ s.d }}" transform="{{ s.t }}" fill="{{ s.hatch }}"></path></sc-for>
+<path d="{{ trail }}" fill="none" stroke="#8f3f45" stroke-width="2.2" stroke-dasharray="1 7" stroke-linecap="round"></path>
+<sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="10"><circle cx="{{ c.x }}" cy="{{ c.y }}" r="{{ c.r }}" fill="#fffef4" stroke="#8f3f45" stroke-width="1.4"></circle></sc-for>
+<path d="{{ ball }}" transform="{{ ballT }}" fill="#b05a62" fill-opacity="0.9" stroke="#fffef4" stroke-width="1.2" stroke-linejoin="round"></path>
+</svg>
+
+<div style="position: absolute; left: {{ noteX }}px; top: {{ noteY }}px; padding: 3px 10px 5px; border-radius: 12px; background: rgba(251,248,239,.86); pointer-events: none; white-space: nowrap; font-family: Caveat, cursive; font-weight: 700; font-size: 23px; line-height: 1.05; color: #7c3338">{{ note }}</div>
+
+<div style="position: absolute; left: 56px; top: 762px; width: 430px; display: flex; flex-direction: column; gap: 6px; pointer-events: none">
+<div style="font-family: Caveat, cursive; font-weight: 700; font-size: 34px; line-height: 1">drop a star anywhere</div>
+<div style="font-size: 14px; line-height: 1.5">Every star bends the map, and bigger stars make steeper dips. Yours rolls downhill, the way a model learns.</div>
+</div>
+<button type="button" class="pill" onClick="{{ surprise }}" style="position: absolute; left: 520px; top: 784px; height: 44px; padding: 0 20px; background: rgba(251,248,239,.7)">drop one for me</button>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; top: 42px; display: flex; justify-content: center; gap: 16px; font-family: 'Press Start 2P', monospace; font-size: 10px; text-transform: uppercase">
+<a href="#home" style="padding: 14px 20px; background: #d4d4c6; border: 4px solid #55564c; box-shadow: inset 3px 3px 0 #e7e7dd, inset -3px -3px 0 #a9a997, 4px 5px 0 #7d7e70; text-decoration: none">Home</a>
+<a href="#home" style="padding: 14px 20px; background: #d4d4c6; border: 4px solid #55564c; box-shadow: inset 3px 3px 0 #e7e7dd, inset -3px -3px 0 #a9a997, 4px 5px 0 #7d7e70; text-decoration: none">About</a>
+<a href="#home" style="padding: 14px 20px; background: #d4d4c6; border: 4px solid #55564c; box-shadow: inset 3px 3px 0 #e7e7dd, inset -3px -3px 0 #a9a997, 4px 5px 0 #7d7e70; text-decoration: none">Experience</a>
+<a href="#home" style="padding: 14px 20px; background: #d4d4c6; border: 4px solid #55564c; box-shadow: inset 3px 3px 0 #e7e7dd, inset -3px -3px 0 #a9a997, 4px 5px 0 #7d7e70; text-decoration: none">Projects</a>
+<a href="#home" style="padding: 14px 20px; background: #d4d4c6; border: 4px solid #55564c; box-shadow: inset 3px 3px 0 #e7e7dd, inset -3px -3px 0 #a9a997, 4px 5px 0 #7d7e70; text-decoration: none">Contact</a>
+</nav>
+
+<h1 style="position: absolute; left: 763px; top: 226px; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 96px; line-height: 1; letter-spacing: -0.065em; white-space: nowrap">hello, I’m Aditi.</h1>
+<img src="/_blob/909e6bf00b6e8e1f26e10e2774e6e8fc" alt="Aditi’s mascot" style="position: absolute; left: 1120px; top: 301px; width: 276px; height: 276px">
+<div style="position: absolute; left: 763px; top: 348px; width: 402px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.65">
+<p style="margin: 0">I'm currently an undergraduate student at the University of Wisconsin–Madison, majoring in Computer Science and Statistics. I'm passionate about exploring the overlap between technology and data, with particular interests in machine learning, artificial intelligence, and software development.</p>
+<p style="margin: 0">This website is a culmination of my academics and professional interests, but also my personality and creative side. I hope you enjoy ;)</p>
+<a href="#home" style="align-self: flex-start; margin-top: 14px; padding: 3px 20px 5px; border: 1px solid #858176; border-radius: 999px; font-size: 13px; line-height: 1.25; text-underline-offset: 2px">let’s connect</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const STARS = ['M12 2.8 C12.6 5 13.4 7.4 14.5 8.8 C16.8 9 19 9.1 21.2 9.6 C19.6 11.1 17.8 12.4 16.2 13.8 C16.8 16 17.4 18.2 17.7 20.5 C15.9 19.3 14 18 12.1 16.9 C10.2 18 8.3 19.3 6.4 20.6 C6.9 18.3 7.5 16 8 13.8 C6.3 12.4 4.6 11 2.9 9.7 C5.1 9.3 7.3 9.1 9.5 8.8 Z', 'M12 3 C12.6 8.6 13.4 10.9 21 12 C13.4 13.1 12.6 15.4 12 21 C11.4 15.4 10.6 13.1 3 12 C10.6 10.9 11.4 8.6 12.3 2.5 Z'];
+// x, y, size in px. Size sets how deep each star's dip is, so it also sets the slope around it.
+const SKY = [[120,185,22],[300,262,43],[470,165,17],[612,300,29],[175,410,15],[84,570,36],[335,470,24],[505,535,46],[668,455,14],[235,668,22],[405,700,15],[655,690,29],[845,705,19],[965,790,40],[1115,668,22],[1262,752,31],[1392,640,15],[1385,838,21],[800,850,15],[1165,862,14],[862,150,22],[1040,135,14],[1206,172,36],[1382,140,19],[1408,340,17],[705,170,12]];
+// Hidden stars just past the edges, so the map keeps going and lines cross the edge instead of following it.
+const OUT = [[-75,70,40],[-60,330,32],[-85,770,44],[225,-65,38],[575,-75,42],[905,-60,32],[1290,-80,42],[1515,40,36],[1505,480,44],[1525,745,36],[1235,975,42],[905,970,34],[565,965,44],[205,975,38]];
+const ALL = SKY.concat(OUT);
+const WELLS = ALL.map(([x, y, s]) => ({ a: Math.pow(s / 46, 1.45), r: 34 + s * 1.2, wide: 0.16 * (s / 46) }));
+const G = 12, PAD = 36, COLS = (1440 + 2 * PAD) / G + 1, ROWS = (900 + 2 * PAD) / G + 1, WIDE = 190;
+const LEVELS = Array.from({ length: 40 }, (_, i) => -1.62 + i * 0.04);
+const mix = (p, q, t) => p.map((v, i) => Math.round(v + (q[i] - v) * t));
+const tone = (t) => 'rgb(' + (t < 0.5 ? mix([38, 92, 116], [104, 114, 52], t * 2) : mix([104, 114, 52], [168, 92, 98], t * 2 - 1)).join(',') + ')';
+const field = (x, y, off) => { let f = 0; ALL.forEach((s, i) => { const dx = x - s[0] - off[i][0], dy = y - s[1] - off[i][1], d = dx * dx + dy * dy, w = WELLS[i]; f -= w.a * Math.exp(-d / (2 * w.r * w.r)) + w.wide * Math.exp(-d / (2 * WIDE * WIDE)); }); return f; };
+function contours(off) {
+  const v = new Float32Array(COLS * ROWS), ex = new Float32Array(COLS), ey = new Float32Array(ROWS);
+  const add = (cx, cy, amp, r) => {
+    for (let i = 0; i < COLS; i++) ex[i] = Math.exp(-((i * G - PAD - cx) ** 2) / (2 * r * r));
+    for (let j = 0; j < ROWS; j++) ey[j] = amp * Math.exp(-((j * G - PAD - cy) ** 2) / (2 * r * r));
+    for (let j = 0, k = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++, k++) v[k] -= ex[i] * ey[j];
+  };
+  ALL.forEach((s, i) => { const x = s[0] + off[i][0], y = s[1] + off[i][1]; add(x, y, WELLS[i].a, WELLS[i].r); add(x, y, WELLS[i].wide, WIDE); });
+  // A slight wobble so the lines look drawn by hand.
+  const pt = (x, y) => (x + 1.8 * Math.sin(y / 17) + 1.2 * Math.sin(x / 23)).toFixed(1) + ' ' + (y + 1.8 * Math.sin(x / 19) + 1.2 * Math.sin(y / 29)).toFixed(1);
+  return LEVELS.map((level, n) => {
+    const out = [];
+    for (let j = 0; j < ROWS - 1; j++) for (let i = 0; i < COLS - 1; i++) {
+      const k = j * COLS + i, a = v[k] - level, b = v[k + 1] - level, c = v[k + COLS + 1] - level, d = v[k + COLS] - level;
+      const A = a < 0, B = b < 0, C = c < 0, D = d < 0;
+      if (A === B && B === C && C === D) continue;
+      const x = i * G - PAD, y = j * G - PAD, hit = [];
+      if (A !== B) hit.push(pt(x + G * a / (a - b), y));
+      if (B !== C) hit.push(pt(x + G, y + G * b / (b - c)));
+      if (C !== D) hit.push(pt(x + G * d / (d - c), y + G));
+      if (D !== A) hit.push(pt(x, y + G * a / (a - d)));
+      for (let h = 0; h + 1 < hit.length; h += 2) out.push('M' + hit[h] + 'L' + hit[h + 1]);
+    }
+    return { d: out.join('') || 'M0 0', c: tone(n / (LEVELS.length - 1)), w: n % 5 === 0 ? 1.3 : 0.9, o: n % 5 === 0 ? 0.34 : 0.22 };
+  });
+}
+const still = ALL.map(() => [0, 0]);
+function stepFrom([x, y], off) {
+  const gx = (field(x + 1, y, off) - field(x - 1, y, off)) / 2, gy = (field(x, y + 1, off) - field(x, y - 1, off)) / 2, m = Math.hypot(gx, gy), k = Math.min(6500, 26 / (m || 1e-9));
+  const nx = Math.max(12, Math.min(1428, x - gx * k)), ny = Math.max(12, Math.min(888, y - gy * k));
+  return Math.hypot(nx - x, ny - y) < 0.7 ? null : [nx, ny];
+}
+const finish = (path, off) => { const p = [...path]; for (let i = p.length; i < 90; i++) { const q = stepFrom(p[p.length - 1], off); if (!q) break; p.push(q); } return p; };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.off = still.map((o) => [0, 0]);
+    this.state = { rings: contours(this.off), path: finish([[408, 372]], this.off), done: true };
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  wake() { if (!this.raf) this.raf = requestAnimationFrame((t) => this.frame(t)); }
+  frame(t) {
+    this.raf = 0;
+    let moving = false;
+    SKY.forEach((s, i) => {
+      let tx = 0, ty = 0;
+      if (this.mouse) { const dx = s[0] - this.mouse[0], dy = s[1] - this.mouse[1], d = Math.hypot(dx, dy); if (d < 150 && d > 0.01) { const push = (150 - d) * 0.55; tx = dx / d * push; ty = dy / d * push; } }
+      const o = this.off[i], ex = tx - o[0], ey = ty - o[1];
+      if (Math.abs(ex) + Math.abs(ey) > 0.4) { o[0] += ex * 0.16; o[1] += ey * 0.16; moving = true; } else { o[0] = tx; o[1] = ty; }
+    });
+    const next = {};
+    if (moving) next.rings = contours(this.off);
+    if (!this.state.done && t - (this.last || 0) > 80) {
+      this.last = t;
+      const p = this.state.path, q = p.length < 90 ? stepFrom(p[p.length - 1], this.off) : null;
+      if (q) next.path = [...p, q]; else next.done = true;
+    }
+    this.setState(next);
+    if (moving || !(next.done ?? this.state.done)) this.wake();
+  }
+  start(x, y) {
+    if (this.calm()) { this.setState({ path: finish([[x, y]], this.off), done: true }); return; }
+    this.setState({ path: [[x, y]], done: false }); this.wake();
+  }
+  where(e) { const r = e.currentTarget.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1440, (e.clientY - r.top) / r.height * 900]; }
+  renderVals() {
+    const { rings, path, done } = this.state, [x, y] = path[path.length - 1], n = path.length - 1;
+    const right = x < 1130;
+    return {
+      rings,
+      stars: SKY.map(([a, b, s], i) => { const k = s / 19, X = a + this.off[i][0], Y = b + this.off[i][1]; return { d: STARS[i % 5 === 3 ? 1 : 0], hatch: k < 1 ? 'url(#hatchS)' : k < 1.6 ? 'url(#hatchM)' : 'url(#hatchL)', t: `translate(${(X - 12 * k).toFixed(1)} ${(Y - 12 * k).toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(a * 7) % 40 - 20} 12 12)` }; }),
+      trail: 'M' + path.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'),
+      crumbs: path.slice(0, -1).map((p, i) => ({ x: p[0], y: p[1], r: i === 0 ? 5.5 : 3.2 })),
+      ball: STARS[0], ballT: `translate(${x - 14.4} ${y - 14.4}) scale(1.2) rotate(${n * 24 - 12} 12 12)`,
+      note: done ? 'settled in ' + n + (n === 1 ? ' step' : ' steps') : 'step ' + n + ', slope ' + this.slope(x, y),
+      noteX: right ? x + 34 : x - 190, noteY: Math.min(y + 14, 850),
+      move: (e) => { if (e.pointerType === 'touch' || this.calm()) return; this.mouse = this.where(e); this.wake(); },
+      leave: () => { this.mouse = null; if (!this.calm()) this.wake(); },
+      drop: (e) => { if (e.target.closest('a,button')) return; this.start(...this.where(e)); },
+      surprise: () => { const spots = [[215, 330], [760, 640], [1300, 260], [590, 420], [1060, 720]]; this.i = ((this.i ?? -1) + 1) % spots.length; this.start(...spots[this.i]); }
+    };
+  }
+  slope(x, y) { return (Math.hypot(field(x + 1, y, this.off) - field(x - 1, y, this.off), field(x, y + 1, this.off) - field(x, y - 1, this.off)) * 50).toFixed(2); }
+}
+</script>
+</body>
+</html>
